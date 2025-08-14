@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS course</title>
+    <script>
+        let userdata=[];
+        function greet(){
+            var search=document.getElementById("search").value
+            var name=document.getElementById("name").value
+            var age=document.getElementById("age").value
+            var marks=document.getElementById("marks").value
+
+
+             student={
+                search ,
+                name ,
+                age ,
+                marks 
+                
+            }
+            userdata.push(student);
+            //alert("Sucessfully Submitted")
+
+            console.log(student)
+           
+           addstudent()
+        }
+        function addstudent(){
+            let studentisnode=document.createElement("div")
+            studentisnode.setAttribute("id","studentlist")
+            studentisnode.style="display:flex;background-color:purple;width:400px;height:330px"
+            document.body.appendChild(studentisnode)
+
+            let nameNode =document.createElement('h1')
+            nameNode.style="color:blue;font-family:cursive;"
+            nameNode.innerText=student.name
+            studentisnode.append(nameNode)
+        } 
+        
+    </script>
+</head>
+<body  style="text-align: center;"><br><br><br>
+    <h1> Home Page</h1>
+    <input id="search"  placeholder="Enter the car name"    ><br><br>
+    <input id="name"  placeholder="Enter your name"  ><br><br>
+    <input id="age"  placeholder="Enter your age"  ><br><br>
+    <input id="marks"  placeholder="Enter your marks"  ><br><br>
+    <button type="submit "  onclick="greet() " > Submit</button>
+</body>
+</html>

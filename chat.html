@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gemini Chat</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+    }
+    #conversation {
+        flex: 1;
+        padding: 15px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+    }
+    .user-msg, .ai-msg, .error-msg {
+        max-width: 75%;
+        padding: 10px 14px;
+        margin: 6px 0;
+        border-radius: 10px;
+        white-space: pre-wrap;
+    }
+    .user-msg {
+        align-self: flex-end;
+        background: #0078d7;
+        color: white;
+    }
+    .ai-msg {
+        align-self: flex-start;
+        background: #e5e5ea;
+        color: black;
+    }
+    .error-msg {
+        align-self: center;
+        background: #ffdddd;
+        color: red;
+    }
+    #input-area {
+        display: flex;
+        padding: 10px;
+        background: white;
+        border-top: 1px solid #ccc;
+    }
+    #prompt {
+        flex: 1;
+        padding: 10px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
+    button {
+        margin-left: 10px;
+        padding: 10px 16px;
+        font-size: 16px;
+        border: none;
+        border-radius: 6px;
+        background: #0078d7;
+        color: white;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #005fa3;
+    }
+</style>
+</head>
+<body>
+   <center>  <h1 >CHATBOT </h1></center> 
+
+<div id="conversation"></div>
+
+<div id="input-area">
+    <input
+        id="prompt"
+        type="text"
+        placeholder="Type your message..."
+        onkeypress="if(event.key==='Enter') sendmsg()"
+        autocomplete="off"
+    />
+    <button onclick="sendmsg()">Send</button>
+</div>
+
+<script>
+const API_KEY = "AIzaSyD8mCghKq4EqY5aQ7T40tVJ8IfrPgw0s0w"; // Your API key (unsafe in frontend)
+const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
+
+async function sendmsg() {
+    const promptNode = document.getElementById('prompt');
+    const chatlistNode = document.getElementById('conversation');
+    const userText = promptNode.value.trim();
+    if (!userText) return;
+
+    // Show user message
+    const userMsg = document.createElement('div');
+    userMsg.className = 'user-msg';
+    userMsg.innerText = userText;
+    chatlistNode.appendChild(userMsg);
+    chatlistNode.scrollTop = chatlistNode.scrollHeight;
+
+    // Clear input
+    promptNode.value = "";
+
+    try {
+        const response = await fetch(`${API_URL}?key=${API_KEY}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                contents: [
+                    {
+                        parts: [{ text: userText }]
+                    }
+                ]
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status} - ${await response.text()}`);
+        }
+
+        const data = await response.json();
+        const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "No response from AI.";
+
+        // Show AI message
+        const aiMsg = document.createElement('div');
+        aiMsg.className = 'ai-msg';
+        aiMsg.innerText = aiText;
+        chatlistNode.appendChild(aiMsg);
+        chatlistNode.scrollTop = chatlistNode.scrollHeight;
+    } catch (error) {
+        const errMsg = document.createElement('div');
+        errMsg.className = 'error-msg';
+        errMsg.innerText = "Error: " + error.message;
+        chatlistNode.appendChild(errMsg);
+        chatlistNode.scrollTop = chatlistNode.scrollHeight;
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<html>
+    <head>
+        <title>
+            JS Crash Course
+        </title>
+        <script>
+           // console.log("Hello World")
+           // var name="Gahan Shetty"
+           // var age= 30
+            //var gender= "male"
+           // console.log(name)
+           // console.log(age)
+           // console.log(gender)
+           function greet(){
+
+            //JSON
+            var student={
+                names: "GAHAN" ,
+                age : 30 ,
+                marks : 89,
+                intrest : ["collecting coins","coding"]
+
+            }
+            student['place']="bangalore"
+            console.log(student)
+
+
+            name="gahan"
+            let age=56
+           // debugger;
+            console.log(age )
+             age="HELLO"
+            console.log(age )
+
+            if(name=="gahan")
+            console.log("How are you")
+            
+            let count=8;
+            while(count<10){
+                console.log(count)
+                count++
+             }
+             var car=['bmw','ferrari','lambo']
+             console.log(car)
+
+             for(i=0;i<car.length;i++){
+                console.log(car[i])
+
+                if(car[i]== 'maruti'){
+                    console.log("Maruti found")
+                }
+                else{
+                    console.log("Maruti not found")
+                }
+             }
+            //  car.push('Nano')
+            //  console.log(car)
+            //  car.pop();
+            //  console.log(car)
+            //  car.shift()
+            //  console.log(car)
+
+             var search = document.getElementById('search').value
+             var result= car.filter((cars)=> {
+                return cars== search
+             }
+
+             )
+             console.log(`Filter result : ${result}`)
+
+             var result = car.map( (cars) => {
+                return cars== search
+             })
+             console.log(`Map result : ${result}`)
+
+        
+
+            //  car.forEach((cars)=>{
+            //     if(cars==search){
+            //     console.log(cars)
+             
+
+            //  var carTag =document.createElement('h1')
+            //  carTag.setAttribute("id",cars)
+            //  carTag.innerHTML=cars;
+            //  document.body.appendChild(carTag)
+            //  }
+            //  else{
+            //     console.log("Not found")
+            //  }
+            // }
+            // )
+             
+
+
+            
+               
+           }
+        //    greet()
+        //    console.log(name)
+        //    console.log(age )
+
+        </script>
+    </head>
+    <body>
+        <h1 id="title">JS crash cousre</h1>
+        <input id="search"  placeholder="Enter the car name"       onchange="greet()">
+
+    </body>
+</html>

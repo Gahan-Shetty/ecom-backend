@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .pab{
+            display: flex;
+            width: 600px;
+            height: 500px;
+            flex-direction: column;
+        }
+        .pabs{
+            text-align: right;
+            
+        }
+    </style>
+
+
+    <script>
+        function loadData(){
+                var Resumenode =document.getElementById("Resume");
+             Resumenode.style = "font-family:cursive;font-size:80px;text-align:CENTER";
+          console.log(Resumenode);
+          Resumenode.innerHTML = "Pabbas"
+
+
+           
+
+        }
+    </script>
+     <script>
+        function printLog() {
+            var emailnode = document.getElementById("email");
+            var passwordnode = document.getElementById("password");
+            var agenode = document.getElementById("age");
+            var malenode = document.getElementById("male");
+            var femalenode = document.getElementById("female");
+
+            var email = emailnode.value;
+            var password = passwordnode.value;
+            var age = agenode.value;
+            var gender = malenode.checked ? "Male" : (femalenode.checked ? "Female" : "Not selected");
+
+            console.log("Email:", email);
+            console.log("Password:", password);
+            console.log("Age:", age);
+            console.log("Gender:", gender);
+
+            if(email=="gahan"&& password==123){
+              window.location.href="resume.html";}
+            else
+            {alert("Login Failed . Please check your credentials");}
+        }
+    </script>
+</head>
+<body  onload="loadData()"  style="text-align: center;background-color:blueviolet;">
+    <h1 id="Resume" ></h1>
+    <div class="pab">
+        <img  src="https://media-assets.swiggy.com/swiggy/image/upload/f_auto,q_auto,fl_lossy/v1qn6rdgridfthdhtfhz">
+    </div>
+   <div class="pabs">
+   
+      <label for="email">Email</label>
+    <input type="text" id="email" placeholder="Enter your email"><br><br>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" placeholder="*******"><br><br>
+
+    <label for="age">Enter your age</label>
+    <input type="number" id="age" placeholder="123"><br><br>
+
+    <label for="male">Male</label>
+    <input type="radio" id="male" name="gender" value="male">
+
+    <label for="female">Female</label>
+    <input type="radio" id="female" name="gender" value="female"><br><br>
+
+    <button onclick="printLog()">Submit</button>
+    
+   </div>
+    
+</body>
+</html>

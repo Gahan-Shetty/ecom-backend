@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function loadData(){
+                var Resumenode =document.getElementById("Resume");
+             Resumenode.style = "font-family:cursive;font-size:80px;text-align:CENTER";
+          console.log(Resumenode);
+          Resumenode.innerHTML = "Resume"
+
+
+            var namenode =document.getElementById("name");
+             namenode.style = "font-family:cursive;font-size:40px;text-align:LEFT";
+          console.log(namenode);
+          namenode.innerHTML = "Name:- Gahan Shetty"
+
+          var usnnode= document.getElementById("usn");
+        usnnode.style = "font-family:cursive;font-size:40px;text-align:LEFT";
+          console.log(usnnode);
+          usnnode.innerHTML = "USN:- 4SF24CS060"
+
+          var coursenode= document.getElementById("course");
+        coursenode.style = "font-family:cursive;font-size:40px;text-align:LEFT";
+          console.log(coursenode);
+          coursenode.innerHTML = "Course:- Computer Science"
+
+          
+          var phonenode= document.getElementById("phone");
+        phonenode.style = "font-family:cursive;font-size:40px;text-align:LEFT";
+          console.log(phonenode);
+        phonenode.innerHTML = "Phone- 9663042397"
+
+            
+         
+
+        }
+    </script>
+</head>
+<body  onload="loadData()"  style="text-align: center;background-color:blueviolet;">
+    <h1 id="Resume" ></h1>
+    <h5 id="name"></h5>
+    <h5 id="usn"></h5>
+    <h5 id="course"></h5>
+    <h5 id="phone"></h5>
+    
+</body>
+</html>

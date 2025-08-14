@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function loadData(){
+          //  document.getElementById("Name")
+          //  .innerText="Gahan"
+          //  document.getElementById("Name")
+          //  .innerHTML="How are u Doing"
+          var namenode=document.getElementById("Name");
+          namenode.style = "font-family:cursive;font-size:80px"
+          console.log(namenode);
+          namenode.innerHTML = "Gahan Shetty"
+
+          var phonenode = document.createElement("h3")
+          phonenode.setAttribute("id","phone")
+          phonenode.style = "font-family:cursive;font-size:80px;background-color:blue"
+          phonenode.innerHTML = "12 3445566 77"
+          document.body.appendChild(phonenode)
+           
+
+        }
+    </script>
+</head>
+<body onload="loadData()">
+    <h1 id="Name"></h1>
+    
+</body>
+</html>
